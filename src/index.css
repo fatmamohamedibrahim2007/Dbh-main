@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-latin: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Executive Architectural Palette Harmonized with the HTI Logo
+     - Obsidian Slate (#0F172A / #131B1C): echoes the mechanical gear & microchip
+     - Deep Imperial Petrol-Teal (#0F4C5C): refined academic evolution of the emerald arrow
+     - Burnished Copper-Bronze (#B45309): executive metallic complement to the amber prism
+     - Crisp Alabaster Canvas (#F8F9FA) & Platinum Hairlines (#E2E8F0) */
+  --color-canvas: #F8F9FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F4F6;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748B;
+  --color-petrol: #0F4C5C;
+  --color-petrol-dark: #0A3642;
+  --color-petrol-soft: #EBF4F6;
+  --color-copper: #B45309;
+  --color-copper-dark: #92400E;
+  --color-copper-soft: #FDF4EB;
+  --color-hairline: #E2E7EB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-petrol);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-petrol);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
